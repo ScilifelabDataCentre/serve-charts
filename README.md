@@ -12,7 +12,7 @@ If you notice a bug or would like to request a new feature, please [create an is
 
 ### Prerequisites
 
-- A Kubernetes cluster version **1.35.7**
+- A Kubernetes cluster version **1.37.1**
 - Helm 3
 - A storage class for dynamic provisioning of persistent volumes
 - An ingress controller: either the NGINX Ingress Controller (legacy) or NGINX Gateway Fabric (Gateway API)
@@ -23,7 +23,7 @@ For local deployment, you need a Kubernetes cluster running on your machine. We 
 
 Once installed, start Rancher Desktop with the following recommended settings:
 
-- `Preferences > Kubernetes`: select Kubernetes version `1.35.7`
+- `Preferences > Kubernetes`: select Kubernetes version `1.37.1`
 - `Preferences > Container Engine`: select `containerd`
 - `Preferences > Virtual Machine > Emulation`: select `QEMU` (or `VZ` on Apple M3)
 - `Preferences > Virtual Machine > Hardware`: `4 CPUs` and `16 GB` memory
@@ -85,6 +85,26 @@ kubectl exec -it <studio-pod-name> -- /bin/bash
 ```
 
 The `/app` directory inside the container is where the code is mounted, so any changes made on your host machine will be reflected immediately in the container.
+
+## Using Harbor for application images
+
+Harbor is optional and off by default. With a Serve backend that supports Harbor,
+use these values to cache public Docker Hub and GHCR images:
+
+```yaml
+studio:
+  harbor:
+    registryHost: harbor.serve-dev.scilifelab.se
+    proxyCacheEnabled: true
+    dockerhubProject: docker.io
+    ghcrProject: ghcr.io
+```
+
+Use the hostname without `https://` or a path. The Harbor projects must allow
+anonymous pulls, so no credentials are needed.
+
+Users can keep entering their usual image addresses. Serve tries Harbor first
+and falls back to Docker Hub or GHCR if it cannot use the cache.
 
 ## Deploy an SSL certificate
 
