@@ -12,6 +12,10 @@ metadata:
 spec:
   hostnames:
   - "{{ .Release.Name }}.{{ .Values.global.domain }}"
+  {{- with .Values.gateway.customDomain }}
+  - {{ . | quote }}
+  - "www.{{ . }}"
+  {{- end }}
   parentRefs:
   - group: gateway.networking.k8s.io
     kind: Gateway
@@ -19,6 +23,12 @@ spec:
     namespace: {{ .Values.gateway.namespace | default "gateway" }}
     sectionName: {{ .Values.gateway.sectionName | default "serve-dev-subdomains" }}
     port: {{ .Values.gateway.port | default (contains "nip.io" .Values.global.domain | ternary 80 443) }}
+  {{- if .Values.gateway.customDomain }}
+  - group: gateway.networking.k8s.io
+    kind: ListenerSet
+    name: {{ .Release.Name }}-custom-domain
+    port: 443
+  {{- end }}
   rules:
   - backendRefs:
     - name: {{ include "common.serviceName" . }}
@@ -45,6 +55,69 @@ spec:
         kind: SnippetsFilter
         name: {{ .Release.Name }}-auth
     {{- end }}
+{{- include "common.customDomain" . }}
+{{- end }}
+{{- end }}
+
+{{/*
+Custom domain for a serve app: a ListenerSet with HTTPS/HTTP listeners for <domain> and www.<domain>
+attached to the shared Gateway, and a cert-manager Certificate issued via HTTP-01 on those listeners.
+The app's HTTPRoute (common.httproute) adds the hostnames and attaches to this ListenerSet.
+Rendered only when .Values.gateway.customDomain is set (an admin-only field in Serve).
+Usage: included by common.httproute
+*/}}
+{{- define "common.customDomain" -}}
+{{- with .Values.gateway.customDomain }}
+{{- $domain := . }}
+{{- $listenerSet := printf "%s-custom-domain" $.Release.Name }}
+{{- $tlsSecret := printf "%s-custom-domain-tls" $.Release.Name }}
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: ListenerSet
+metadata:
+  name: {{ $listenerSet }}
+  namespace: {{ $.Release.Namespace }}
+spec:
+  parentRef:
+    group: gateway.networking.k8s.io
+    kind: Gateway
+    name: {{ $.Values.gateway.name | default "default" }}
+    namespace: {{ $.Values.gateway.namespace | default "gateway" }}
+  listeners:
+  {{- range $prefix, $hostname := dict "" $domain "www-" (printf "www.%s" $domain) }}
+  - name: https-{{ $prefix }}custom-domain
+    hostname: {{ $hostname | quote }}
+    port: 443
+    protocol: HTTPS
+    tls:
+      mode: Terminate
+      certificateRefs:
+      - group: ""
+        kind: Secret
+        name: {{ $tlsSecret }}
+  # Needed for the ACME HTTP-01 challenge
+  - name: http-{{ $prefix }}custom-domain
+    hostname: {{ $hostname | quote }}
+    port: 80
+    protocol: HTTP
+  {{- end }}
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: {{ $tlsSecret }}
+  namespace: {{ $.Release.Namespace }}
+  annotations:
+    acme.cert-manager.io/http01-parentrefkind: ListenerSet
+    acme.cert-manager.io/http01-parentrefname: {{ $listenerSet }}
+spec:
+  secretName: {{ $tlsSecret }}
+  dnsNames:
+  - {{ $domain | quote }}
+  - "www.{{ $domain }}"
+  issuerRef:
+    name: {{ $.Values.gateway.customDomainIssuer | default "letsencrypt-prod-gapi" }}
+    kind: ClusterIssuer
 {{- end }}
 {{- end }}
 
