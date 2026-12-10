@@ -207,6 +207,10 @@ studio:
     proxyCacheEnabled: false
     dockerhubProject: docker.io
     ghcrProject: ghcr.io
+  # Image registries regular users may use for app images (superusers and staff can use any).
+  # Must be a comma-separated string, NOT a YAML list, e.g. "docker.io,ghcr.io,quay.io".
+  # If left empty, the app falls back to the same default list.
+  allowedImageRegistries: "docker.io,ghcr.io,quay.io"
   invenioEnabled: false
   invenioUrl:
   invenioApiToken:
