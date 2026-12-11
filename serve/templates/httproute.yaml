@@ -15,13 +15,15 @@ spec:
     namespace: {{ .Values.gateway.namespace | default "gateway" }}
     sectionName: {{ .Values.gateway.domainSectionName }}
     port: {{ .Values.gateway.port | default (eq .Values.environment "vscode" | ternary 80 443) }}
-  {{- end }}
+  {{- else }}
+  {{- /* No listener for the bare domain */}}
   - group: gateway.networking.k8s.io
     kind: Gateway
     name: {{ .Values.gateway.name | default "default" }}
     namespace: {{ .Values.gateway.namespace | default "gateway" }}
     sectionName: {{ .Values.gateway.studioSectionName | default .Values.gateway.sectionName | default "http" }}
     port: {{ .Values.gateway.port | default (eq .Values.environment "vscode" | ternary 80 443) }}
+  {{- end }}
   rules:
   - backendRefs:
     - name: nginx-errors
