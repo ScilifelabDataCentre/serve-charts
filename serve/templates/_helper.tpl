@@ -455,6 +455,22 @@ Studio container environment variables
 {{- end }}
 - name: INVENIO_MOCK_MODE
   value: {{ .Values.studio.invenioMockMode | quote }}
+{{- if .Values.studio.matomo.enabled }}
+- name: MATOMO_URL
+  value: {{ .Values.studio.matomo.url | quote }}
+- name: MATOMO_SITE_ID
+  value: {{ .Values.studio.matomo.siteId | quote }}
+- name: MATOMO_TOKEN
+  valueFrom:
+    secretKeyRef:
+      {{- if .Values.bitwarden.enabled }}
+      name: serve-bitwarden-secret
+      key: matomo-token
+      {{- else }}
+      name: {{ include "studio.secretName" . }}
+      key: matomo-token
+      {{- end }}
+{{- end }}
 - name: ORCID_CLIENT_ID
   valueFrom:
     secretKeyRef:
