@@ -215,6 +215,13 @@ studio:
   invenioUrl:
   invenioApiToken:
   invenioMockMode: true
+  # Matomo API, for app visit stats. The token is read from the secret key matomo-token:
+  # from Bitwarden if bitwarden.enabled, otherwise from apiToken.
+  matomo:
+    enabled: false
+    url: https://matomo-dev.dc.scilifelab.se
+    siteId: ""
+    apiToken: ""
   orcid_client_id:
   orcid_client_secret:
   doiPrefix: "10.83812/SCILIFELAB"

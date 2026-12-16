@@ -613,7 +613,10 @@ data:
     {{ if .Values.loki.enabled }}
     LOKI_SVC = {{ .Values.loki.host | quote}}
     {{ end }}
-    LOKI_READER_ENDPOINT = "http://loki-read-headless.loki-stack.svc.cluster.local:3100"
+    # Matomo API, for app visit stats
+    MATOMO_URL = os.getenv("MATOMO_URL", "")
+    MATOMO_SITE_ID = os.getenv("MATOMO_SITE_ID", "")
+    MATOMO_TOKEN = os.getenv("MATOMO_TOKEN", "")
     PROJECTS_PER_USER_LIMIT = 10
 
     # Largest volume size (GB) a privileged user may set. Admins are not subject to it.
