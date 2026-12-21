@@ -218,9 +218,9 @@ studio:
   # Matomo API, for app visit stats. The token is read from the secret key matomo-token:
   # from Bitwarden if bitwarden.enabled, otherwise from apiToken.
   matomo:
-    enabled: false
+    enabled: true
     url: https://matomo-dev.dc.scilifelab.se
-    siteId: ""
+    siteId: "4"
     apiToken: ""
   orcid_client_id:
   orcid_client_secret:
