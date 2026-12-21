@@ -23,7 +23,7 @@ apps:
 
 appconfig:
   port: 8787
-  image: ghcr.io/scilifelabdatacentre/serve-rstudio:260825-1821
+  image: ghcr.io/scilifelabdatacentre/serve-rstudio:261209-1026
 
 service:
   name: rstudio-svc
