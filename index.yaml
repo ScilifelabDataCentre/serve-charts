@@ -438,6 +438,22 @@ entries:
   filemanager:
   - apiVersion: v2
     appVersion: "0.1"
+    created: "2026-12-22T13:44:17.255771529Z"
+    dependencies:
+    - name: common
+      repository: file://../common
+      version: 0.2.0
+    description: A Helm chart for the serve File Manager
+    digest: 6dcdbd72141493451c2601ea8a2e383ca3702691e30a9856c481275c4d8b6c87
+    maintainers:
+    - email: serve@scilifelab.se
+      name: Team Whale
+    name: filemanager
+    urls:
+    - https://github.com/ScilifelabDataCentre/serve-charts/releases/download/filemanager-1.0.12/filemanager-1.0.12.tgz
+    version: 1.0.12
+  - apiVersion: v2
+    appVersion: "0.1"
     created: "2026-10-27T09:21:38.188084348Z"
     dependencies:
     - name: common
@@ -597,6 +613,22 @@ entries:
     - https://github.com/ScilifelabDataCentre/serve-charts/releases/download/filemanager-1.0.0/filemanager-1.0.0.tgz
     version: 1.0.0
   lab:
+  - apiVersion: v2
+    appVersion: "0.1"
+    created: "2026-12-22T13:44:17.494516294Z"
+    dependencies:
+    - name: common
+      repository: file://../common
+      version: 0.2.0
+    description: A Helm chart for Jupyter Lab
+    digest: 3694e6615b3c6613233bf3947195877647ec46ea670bc971b9bb8efd31d194d1
+    maintainers:
+    - email: serve@scilifelab.se
+      name: Team Whale
+    name: lab
+    urls:
+    - https://github.com/ScilifelabDataCentre/serve-charts/releases/download/lab-1.0.13/lab-1.0.13.tgz
+    version: 1.0.13
   - apiVersion: v2
     appVersion: "0.1"
     created: "2026-10-01T18:50:15.90224055Z"
@@ -938,6 +970,22 @@ entries:
     - https://github.com/ScilifelabDataCentre/serve-charts/releases/download/netpolicy-1.0.0/netpolicy-1.0.0.tgz
     version: 1.0.0
   rstudio:
+  - apiVersion: v2
+    appVersion: "0.1"
+    created: "2026-12-22T13:44:17.742703662Z"
+    dependencies:
+    - name: common
+      repository: file://../common
+      version: 0.2.0
+    description: A Helm chart for RStudio in the browser
+    digest: 9a78a122ea742897a9e9aa5a40a15324fc1a44a870d76bee0089f28c47f7335a
+    maintainers:
+    - email: serve@scilifelab.se
+      name: Team Whale
+    name: rstudio
+    urls:
+    - https://github.com/ScilifelabDataCentre/serve-charts/releases/download/rstudio-1.0.12/rstudio-1.0.12.tgz
+    version: 1.0.12
   - apiVersion: v2
     appVersion: "0.1"
     created: "2026-10-27T09:21:38.777315305Z"
@@ -1292,6 +1340,23 @@ entries:
     - https://github.com/ScilifelabDataCentre/serve-charts/releases/download/shinyapp-1.0.0/shinyapp-1.0.0.tgz
     version: 1.0.0
   shinyproxy:
+  - apiVersion: v2
+    appVersion: 3.2.4
+    created: "2026-12-22T13:44:17.974500667Z"
+    dependencies:
+    - name: common
+      repository: file://../common
+      version: 0.2.0
+    description: A Helm chart to install Shinyproxy
+    digest: 33c2ebfebc8c69f7679f10972e4e5f9f926fd899ae21a376c721440a3b3e78a5
+    maintainers:
+    - email: serve@scilifelab.se
+      name: Team Whale
+    name: shinyproxy
+    type: application
+    urls:
+    - https://github.com/ScilifelabDataCentre/serve-charts/releases/download/shinyproxy-1.4.18/shinyproxy-1.4.18.tgz
+    version: 1.4.18
   - apiVersion: v2
     appVersion: 3.2.4
     created: "2026-10-27T19:19:42.608543126Z"
@@ -1943,4 +2008,4 @@ entries:
     urls:
     - https://github.com/ScilifelabDataCentre/serve-charts/releases/download/vscode-1.0.0/vscode-1.0.0.tgz
     version: 1.0.0
-generated: "2026-10-27T19:19:42.608849776Z"
+generated: "2026-12-22T13:44:17.974820509Z"
