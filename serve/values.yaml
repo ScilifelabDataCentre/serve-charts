@@ -91,7 +91,7 @@ studio:
       type: Recreate
     image:
       repository: ghcr.io/scilifelabdatacentre/serve/serve-ingress
-      tag: develop-20261221
+      tag: develop-20261222
       pullPolicy: Always
     resources:
       limits:
