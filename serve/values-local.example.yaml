@@ -42,13 +42,15 @@ studio:
     extra: []
   static:
     image:
-      repository: mystudio
+      repository: mystatic
       tag: latest
       pullPolicy: Never
   image:
     repository: mystudio
     tag: latest
     pullPolicy: Never
+  matomo:
+    enabled: false
   resources:
     limits:
       cpu: "1000m"
